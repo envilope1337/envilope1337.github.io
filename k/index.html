@@ -1,22 +1,498 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Расширение для Kick</title>
-<meta http-equiv="refresh" content="0; url=https://semakick.site/rasshirenie-dlya-kick/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<title>Установка Kick Bypass · Semakingg</title>
 <link rel="canonical" href="https://semakick.site/rasshirenie-dlya-kick/">
-<script>window.location.replace("https://semakick.site/rasshirenie-dlya-kick/");</script>
 <style>
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#0A0A0B;color:#eee;text-align:center;padding:20px}
-h1{font-size:24px;margin-bottom:10px}
-a{color:#0A0A0B;text-decoration:none;font-size:18px;padding:12px 24px;background:#53fc18;border-radius:8px;margin-top:20px;display:inline-block}
+:root{--bg:#101014;--ink:#f7f7fb;--soft:#c2c1ce;--accent:#c4b5ff;--edge:#383842;--panel:#1b1b21;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(720px,100% - 32px);padding:clamp(24px,7vw,72px) 0}
+h1,h2,p,ol{margin:0}
+header{font-weight:700;color:var(--accent)}
+h1{font-size:clamp(36px,7vw,58px);letter-spacing:-.045em;line-height:1.2;margin:6px 0 12px}
+h2{font-size:clamp(20px,4vw,24px);line-height:1.25;letter-spacing:-.025em}
+a,button{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-underline-offset:4px}
+button{background:none;padding:0;border:0;font:inherit;text-decoration:underline;cursor:pointer}
+[hidden]{display:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+a:hover,button:hover{filter:brightness(1.15)}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:24px 0 16px}
+nav a{font-size:15px;font-weight:600;text-decoration:none;text-align:center;justify-content:center;border:1px solid var(--edge);border-radius:10px;color:var(--soft)}
+nav [aria-current]{border-color:var(--accent);color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--edge);border-radius:18px;padding:clamp(16px,4vw,30px);margin-bottom:12px;scroll-margin:12px}
+.meta,.copy,.transfer,.advice,footer{font-size:15px}
+.advice{padding:12px 0}
+p,ol,.copy,footer a{color:var(--soft)}
+.panel p{margin-top:6px}
+.download{background:var(--accent);color:var(--bg);padding:12px 20px;font-weight:700;text-decoration:none;border-radius:11px;margin-top:20px;justify-content:center}
+[aria-disabled]{cursor:wait;opacity:.7}
+.transfer{display:flex;align-items:center;gap:0 16px;flex-wrap:wrap}
+.transfer span:not(:empty){padding-top:10px}
+ol{padding:18px 0 0 1.5em;border-top:1px solid var(--edge)}
+li{padding-left:6px;overflow-wrap:anywhere}
+li+li{margin-top:12px}
+li::marker{font-weight:700;color:var(--accent)}
+code{font: .95em Consolas,monospace;color:var(--ink)}
+@media(max-width:680px){nav{grid-template-columns:1fr 1fr}.download{width:100%}}
+@media(max-width:400px){.wide{display:none}}
 </style>
 </head>
-<body>
-<h1>Переходим...</h1>
-<p>Если ничего не происходит:</p>
-<a href="https://semakick.site/rasshirenie-dlya-kick/">Открыть инструкцию</a>
+<body class="kick">
+<header>Semakingg</header>
+<main>
+  <h1>Kick Bypass</h1>
+  <p role="status" id="status">Выбери устройство и следуй инструкции.</p>
+  <nav aria-label="Устройство и браузер"><a data-choice href="#chrome" aria-label="Chrome и другие"><span>Chrome<span class="wide"> и другие</span></span></a><a data-choice href="#firefox" aria-label="Firefox на ПК"><span>Firefox<span class="wide"> на ПК</span></span></a><a data-choice href="#android" aria-label="Android"><span>Android</span></a><a data-choice href="#iphone">iPhone</a></nav>
+  <section class="panel" id="chrome" aria-labelledby="title-chrome">
+          <div class="head">
+            <div><h2 id="title-chrome">Chrome, Edge, Яндекс Браузер</h2>
+              <p class="meta">Версия 2.9.8 <span>·</span> ZIP <span>·</span> 597 КБ</p>
+            </div>
+            <a class="download" href="https://dl.semadragon.me/downloads/kick-bypass.zip" data-version="2.9.8" data-size="611195" data-sha256="428894b74ae254cd1221045f7958c1f1c17010b0bd15b0b87afe097768f4c647" data-capability="kick-chrome" rel="noreferrer" download>Скачать ZIP</a>
+          </div>
+          <div class="advice" hidden><span role="status"></span> <button type="button" hidden>Показать ссылки вручную</button></div>
+          <div class="transfer">
+            <span role="status"></span><button type="button" hidden>Отменить</button>
+          </div>
+          <div class="copies"><a class="copy" href="https://productlab.live/downloads/kick-bypass.zip" rel="noreferrer" download>Запасная ссылка</a></div>
+          <ol><li>Распакуй архив. Браузер запускает расширение из папки <code>semaking_kick_bypass</code>, поэтому оставь её на месте.</li><li>Открой меню браузера и перейди в «Расширения». В Chrome можно ввести <code>chrome://extensions</code> в адресную строку.</li><li>Включи «Режим разработчика». Нажми «Загрузить распакованное расширение» и выбери папку, где лежит <code>manifest.json</code>.</li><li>Закрепи Kick Bypass в меню расширений и открой канал на Kick. Если видео не запустилось, нажми «Включить ВПН» в окне расширения.</li></ol>
+        </section><section class="panel" id="firefox" aria-labelledby="title-firefox">
+          <div class="head">
+            <div><h2 id="title-firefox">Firefox на компьютере</h2>
+              <p class="meta">Версия 2.9.8 <span>·</span> XPI <span>·</span> 727 КБ</p>
+            </div>
+            <a class="download" href="https://dl.semadragon.me/downloads/firefox/kick-bypass-ff.xpi" data-version="2.9.8" data-size="744297" data-sha256="a47a6d9a3234925d38c66883ab1c1b5b8f76b4853da69084734d7496fde0b3a8" data-capability="kick-firefox" rel="noreferrer">Установить в Firefox</a>
+          </div>
+          <div class="advice" hidden><span role="status"></span> <button type="button" hidden>Показать ссылки вручную</button></div>
+          <div class="copies"><a class="copy" href="https://productlab.live/downloads/firefox/kick-bypass-ff.xpi" rel="noreferrer">Запасная ссылка</a></div>
+          <ol><li>Нажми «Установить в Firefox». Если браузер скачал файл, перетащи <code>kick-bypass-ff.xpi</code> в окно Firefox.</li><li>Проверь разрешения в окне Firefox и нажми «Добавить». Для подключения к серверам нужен доступ к сайтам.</li><li>Открой Kick в этом же браузере. Нажми на значок пазла, выбери Kick Bypass и включи обход.</li></ol>
+        </section><section class="panel" id="android" aria-labelledby="title-android">
+          <div class="head">
+            <div><h2 id="title-android">Firefox на Android</h2>
+              <p class="meta">Версия 2.9.8 <span>·</span> XPI <span>·</span> 727 КБ</p>
+            </div>
+            <a class="download" href="https://dl.semadragon.me/downloads/firefox/kick-bypass-ff.xpi" data-version="2.9.8" data-size="744297" data-sha256="a47a6d9a3234925d38c66883ab1c1b5b8f76b4853da69084734d7496fde0b3a8" data-capability="kick-firefox" rel="noreferrer" download>Скачать XPI</a>
+          </div>
+          <div class="advice" hidden><span role="status"></span> <button type="button" hidden>Показать ссылки вручную</button></div>
+          <div class="copies"><a class="copy" href="https://productlab.live/downloads/firefox/kick-bypass-ff.xpi" rel="noreferrer" download>Запасная ссылка</a></div>
+          <ol><li>Открой эту страницу в Firefox и скачай XPI. Оставь файл в папке загрузок.</li><li>Нажми ⋮ и выбери «Настройки». Внизу открой «О Firefox» и пять раз быстро коснись логотипа лисы. Появится сообщение о меню отладки.</li><li>Вернись в настройки и нажми «Установить расширение из файла». Выбери <code>kick-bypass-ff.xpi</code> и нажми «Добавить».</li><li>Открой вкладку с Kick в Firefox. В меню ⋮ выбери «Расширения» и включи Kick Bypass. В приложении Kick оно не работает.</li></ol>
+        </section><section class="panel" id="iphone" aria-labelledby="title-iphone">
+            <h2 id="title-iphone">Kick Bypass на iPhone</h2>
+            <p>Для Safari версии пока нет. Расширение можно поставить на компьютер или в Firefox на Android.</p>
+        </section>
+</main>
+<footer><a href="https://semakick.site/rasshirenie-dlya-kick/" rel="noreferrer">Открыть полную инструкцию</a></footer>
+<script>// Вставляется в начало body до первой отрисовки. При выключенном JS видны все инструкции.
+(() => {
+  const ua = navigator.userAgent;
+  const iphone = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const kick = document.body.classList.contains('kick');
+  const devices = ['#chrome', '#android', '#iphone'];
+  if (kick) devices.push('#firefox');
+  const first = iphone ? '#iphone' : /Android/i.test(ua) ? '#android'
+    : kick && /Firefox\//.test(ua) ? '#firefox' : '#chrome';
+  const choice = hash => devices.includes(hash) ? hash : first;
+  document.body.dataset.initial = choice(location.hash).slice(1);
+
+  function bind() {
+    const tabs = [...document.querySelectorAll('[data-choice]')];
+    const panels = [...document.querySelectorAll('.panel')];
+    function select(hash) {
+      const active = choice(hash);
+      for (const tab of tabs) {
+        if (tab.hash === active) tab.setAttribute('aria-current', 'true');
+        else tab.removeAttribute('aria-current');
+      }
+      for (const panel of panels) {
+        panel.hidden = '#' + panel.id !== active;
+        if (panel.hidden) panel.querySelector('.transfer button:not([hidden])')?.click();
+      }
+    }
+    select(location.hash);
+    delete document.body.dataset.initial;
+    for (const tab of tabs) {
+      tab.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        event.preventDefault();
+        select(tab.hash);
+        if (location.hash !== tab.hash) history.pushState(null, '', tab.hash);
+      });
+    }
+    window.addEventListener('hashchange', () => select(location.hash));
+    window.addEventListener('popstate', () => select(location.hash));
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind, { once: true });
+  else bind();
+})();
+
+// Код встроен в обе инструкции и страницу QR. При сбое самой раздачи опись уже в HTML.
+async function readFile(url, limit, signal, type) {
+  const response = await fetch(url, {
+    signal, mode: 'cors', credentials: 'omit', cache: 'no-store', redirect: 'error', referrerPolicy: 'no-referrer'
+  });
+  if (response.status !== 200 || response.url !== url) throw new Error('response');
+  if (type && response.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== type) throw new Error('type');
+  const reader = response.body.getReader();
+  const bytes = new Uint8Array(limit);
+  let offset = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return bytes.subarray(0, offset);
+    if (offset + value.length > limit) {
+      reader.cancel().catch(() => {});
+      throw new Error('length');
+    }
+    bytes.set(value, offset);
+    offset += value.length;
+  }
+}
+
+async function matches(bytes, file) {
+  if (bytes.length !== Number(file.size)) return false;
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  const hex = Array.from(new Uint8Array(digest), x => x.toString(16).padStart(2, '0')).join('');
+  return hex === file.sha256;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const panel = document.querySelector('#chrome');
+  const [main, ...copies] = panel.querySelectorAll('a.download, a.copy');
+  const links = [main, ...copies];
+  const status = panel.querySelector('.transfer [role=status]');
+  const cancel = panel.querySelector('.transfer button');
+  const name = new URL(main.href).pathname.split('/').pop();
+  const primary = main.href;
+  let attempt, stopped = false;
+  if (!window.crypto?.subtle || !window.AbortController || !window.ReadableStream) {
+    status.textContent = 'Браузер не может проверить ZIP. Ссылки скачивают его напрямую.';
+    return;
+  }
+  cancel.onclick = () => {
+    stopped = true;
+    attempt?.abort();
+  };
+  for (const link of links) link.addEventListener('click', async event => {
+    event.preventDefault();
+    if (!cancel.hidden) return;
+    stopped = false;
+    cancel.hidden = false;
+    links.forEach(a => a.setAttribute('aria-disabled', 'true'));
+    const manual = panel.hasAttribute('data-manual');
+    const order = manual ? [link.href]
+      : [link.href, ...links.filter(a => a !== link && !a.hidden).map(a => a.href)];
+    try {
+      for (const [i, source] of order.entries()) {
+        if (!manual && deliveryHealth.blocked(source, main.dataset)) continue;
+        attempt = new AbortController();
+        const timer = setTimeout(() => attempt.abort(), 12000);
+        status.textContent = (i ? 'Пробую другую копию. ' : 'Скачиваю архив. ') +
+          'Источник ' + (i + 1) + ' из ' + order.length + '.';
+        try {
+          const bytes = await readFile(source, Number(main.dataset.size), attempt.signal);
+          if (!await matches(bytes, main.dataset) || attempt.signal.aborted) throw new Error('integrity');
+          if (!manual && deliveryHealth.blocked(source, main.dataset)) continue;
+          const save = document.createElement('a');
+          save.href = URL.createObjectURL(new Blob([bytes], { type: 'application/zip' }));
+          save.download = name;
+          document.body.append(save);
+          save.click();
+          save.remove();
+          setTimeout(() => URL.revokeObjectURL(save.href), 60000);
+          status.textContent = (source === primary ? 'Архив проверен.' : 'Запасная копия проверена.') +
+            ' Проверь загрузки браузера.';
+          return;
+        } catch {
+          if (stopped) {
+            status.textContent = 'Загрузка отменена.';
+            return;
+          }
+        } finally {
+          clearTimeout(timer);
+          attempt.abort();
+        }
+      }
+      const choice = panel.querySelector('.advice button');
+      status.textContent = 'Получить целый архив не удалось. ' +
+        (choice && !choice.hidden ? 'Попробуй другую ссылку вручную.' : 'Обнови страницу и попробуй снова.');
+    } finally {
+      cancel.hidden = true;
+      links.forEach(a => a.removeAttribute('aria-disabled'));
+    }
+  });
+}, { once: true });
+
+// У сводки нет права добавлять адреса. Источники файлов заданы в разметке сборки.
+const deliveryHealth = (() => {
+  const feeds = {"dl": "https://dl.semadragon.me/mirror/health.json", "productlab": "https://productlab.live/mirror/health.json"};
+  const key64 = 'Y11dWN0G1hxgEdCh/ELKiQQjFvV+KGycIZVK8Yb5/IQ=';
+  const files = ['kick-chrome', 'kick-firefox', 'mr-chrome', 'mr-firefox', 'mr-safari'];
+  const all = ['kick-page', 'mr-page', ...files];
+  const blocked = ['hold', 'invalid', 'stale', 'down', 'recovering'];
+  const statuses = new Set(['up', 'unknown', 'suspect', ...blocked]);
+  const sources = new Map([['https://semakick.site', 'semakick'],
+    ...Object.entries(feeds).map(([name, url]) => [new URL(url).origin, name])]);
+  const hex = s => typeof s === 'string' && /^[0-9a-f]{64}$/.test(s);
+  const now = () => Math.floor(Date.now() / 1000);
+  const live = r => r.issued <= now() + 15 && now() < r.until;
+  const parse = bytes => JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+  const decode = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const panels = [];
+  let reports = [], active, next;
+
+  function valid(r) {
+    if (r.schema !== 1 || r.site !== 'semakingg' || !hex(r.release) || !Number.isSafeInteger(r.issued) ||
+        r.until !== r.issued + 160 || !live(r) || !all.every(cap => hex(r.hashes[cap]))) return false;
+    for (const name of ['semakick', 'dl', 'productlab']) {
+      const rows = r.mirrors[name];
+      for (const cap of name === 'semakick' ? all : files) {
+        if (!statuses.has(rows[cap])) return false;
+      }
+    }
+    return true;
+  }
+
+  async function collect() {
+    if (location.protocol !== 'https:' || !window.crypto?.subtle || !window.AbortController) return;
+    const ctl = new AbortController();
+    const results = [];
+    let timer;
+    const timeout = new Promise(resolve => { timer = setTimeout(resolve, 800); });
+    async function load(key, url) {
+      const packet = parse(await readFile(url, 8192, ctl.signal, 'application/json'));
+      const bytes = decode(packet.payload);
+      if (!await crypto.subtle.verify('Ed25519', key, decode(packet.sig), bytes)) return;
+      const report = parse(bytes);
+      if (valid(report)) results.push(report);
+    }
+    async function both() {
+      const key = await crypto.subtle.importKey('raw', decode(key64), 'Ed25519', false, ['verify']);
+      await Promise.allSettled(Object.values(feeds).map(url => load(key, url)));
+    }
+    try {
+      await Promise.race([both(), timeout]);
+    } catch {
+      // Браузер не поддерживает Ed25519. Остаются встроенные адреса и проверка ZIP.
+    } finally {
+      ctl.abort();
+      clearTimeout(timer);
+    }
+    // Раньше срока не снимаем действующий запрет, даже если при возврате пришла старая копия.
+    const current = [...reports, ...results].filter(live);
+    const newest = Math.max(...current.map(r => r.issued));
+    reports = [...new Map(current.filter(r => r.issued === newest).map(r => [JSON.stringify(r), r])).values()];
+  }
+
+  function rank(url, cap, hash) {
+    const name = sources.get(new URL(url).origin);
+    const states = reports.filter(r => live(r) && r.hashes[cap] === hash).map(r => r.mirrors[name]?.[cap]);
+    if (states.includes('invalid') || states.includes('stale')) return -2;
+    if (states.some(s => blocked.includes(s))) return -1;
+    return states.includes('up') ? 1 : 0;
+  }
+
+  function approvedPage(origin, manifest, hash, pinned) {
+    if (rank(origin, 'kick-page', hash) < 0) return false;
+    if (hash === pinned) return true;
+    // У старого QR нет хеша новой инструкции. Для неё нужен подписанный выпуск.
+    return reports.some(r => live(r) && r.release === manifest.release && r.hashes['kick-page'] === hash &&
+      r.hashes['kick-chrome'] === manifest.files['kick-bypass.zip'].sha256 &&
+      r.hashes['kick-firefox'] === manifest.files['kick-bypass-ff.xpi'].sha256);
+  }
+
+  function refresh() {
+    if (active) return active;
+    clearTimeout(next);
+    active = collect().then(() => {
+      active = null;
+      panels.forEach(paint => paint());
+      if (!document.hidden) {
+        const delay = reports.length ? reports[0].until * 1000 - Date.now() : 160000;
+        next = setTimeout(refresh, Math.max(0, delay));
+      }
+    });
+    return active;
+  }
+
+  const ready = refresh();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearTimeout(next);
+    else refresh();
+  });
+  window.addEventListener('pagehide', () => clearTimeout(next));
+  window.addEventListener('pageshow', e => {
+    if (e.persisted && !document.hidden) refresh();
+  });
+
+  function bind(panel) {
+    const [main, ...others] = panel.querySelectorAll('a.download, a.copy');
+    if (!main) return;
+    const links = [main, ...others];
+    const urls = links.map(a => a.href);
+    const advice = panel.querySelector('.advice');
+    const notice = advice.querySelector('span');
+    const reveal = advice.querySelector('button');
+    const group = panel.querySelector('.copies');
+    let pending = true, queued;
+
+    function paint(manual = panel.hasAttribute('data-manual')) {
+      const evaluated = urls.map(url => ({ url, score: rank(url, main.dataset.capability, main.dataset.sha256) }));
+      const candidates = evaluated.filter(item => item.score >= 0)
+        .sort((a, b) => b.score - a.score).map(item => item.url);
+      // Подозрительный XPI или userscript нельзя проверить в штатном диалоге установки.
+      const extra = evaluated.filter(item => item.score === -1 || (item.score === -2 && panel.id === 'chrome'))
+        .map(item => item.url);
+      const paused = !candidates.length;
+      const show = manual && extra.length > 0;
+      const order = show ? candidates.concat(extra) : candidates;
+      panel.toggleAttribute('data-manual', show);
+      links.forEach((a, i) => {
+        a.hidden = !order[i];
+        if (!order[i]) a.removeAttribute('href');
+        else if (a.href !== order[i]) a.href = order[i];
+      });
+      group.hidden = order.length < 2;
+      advice.hidden = !extra.length && !paused && order[0] === urls[0];
+      reveal.hidden = !extra.length;
+      reveal.textContent = show ? 'Вернуть автоматический выбор' : 'Показать ссылки вручную';
+      notice.textContent = show ? 'Выбери ссылку. Часть копий может не открыться.'
+        : paused ? 'Копии временно отключены. Лучше дождаться повторной проверки.'
+        : order[0] !== urls[0] ? 'Выбрана запасная копия.'
+        : extra.length ? 'Часть копий временно отключена.' : '';
+    }
+
+    for (const a of links) {
+      a.setAttribute('aria-disabled', 'true');
+      a.addEventListener('click', e => {
+        if (!pending && !a.hidden) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (pending) {
+          queued = a;
+          advice.hidden = false;
+          notice.textContent = 'Проверяю доступность файла…';
+        }
+      }, true);
+    }
+    reveal.onclick = () => {
+      paint(!panel.hasAttribute('data-manual'));
+      const details = group.querySelector('details');
+      if (details) details.open = panel.hasAttribute('data-manual');
+      if (!main.hidden) main.focus();
+    };
+    ready.then(() => {
+      pending = false;
+      links.forEach(a => a.removeAttribute('aria-disabled'));
+      panels.push(paint);
+      paint();
+      if (queued && !panel.hidden && !queued.hidden) {
+        if (panel.id === 'chrome') queued.click();
+        else {
+          // Подтверждение установки XPI и Userscripts должно начаться с обычного нажатия.
+          advice.hidden = false;
+          notice.textContent = 'Ссылка готова. Нажми на неё ещё раз.';
+        }
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('.panel').forEach(bind), { once: true });
+  return { ready, approvedPage, blocked: (url, data) => rank(url, data.capability, data.sha256) < 0 };
+})();
+</script>
+<script>
+// Внешний адрес никогда не берём из URL, описи или ответа сервера.
+(() => {
+  if (location.origin !== 'https://envilope1337.github.io' || !window.crypto?.subtle ||
+      !window.AbortController || !window.ReadableStream) return;
+  const hosts = ["https://semakick.site"];
+  const path = '/rasshirenie-dlya-kick/';
+  const status = document.querySelector('#status');
+  const controller = new AbortController();
+  const signal = controller.signal;
+  const digest = s => typeof s === 'string' && /^[0-9a-f]{64}$/.test(s);
+  const valid = f => Number.isSafeInteger(f.size) && f.size > 0 && digest(f.sha256);
+  const version = s => {
+    if (typeof s !== 'string' || !/^[0-9]{1,5}(?:\.[0-9]{1,5}){1,3}$/.test(s)) throw new Error('version');
+    return s.split('.').map(n => n.padStart(5, '0')).join('').padEnd(20, '0');
+  };
+
+  async function ready(origin) {
+    try {
+      const [json, html] = await Promise.all([
+        readFile(origin + '/mirror.json', 8192, signal, 'application/json'),
+        readFile(origin + path, 65536, signal, 'text/html')
+      ]);
+      const decoder = new TextDecoder('utf-8', { fatal: true });
+      const m = JSON.parse(decoder.decode(json));
+      if (m.schema !== 1 || m.site !== 'semakingg' || !digest(m.release) ||
+          Object.keys(m.files).length !== 5 || Object.keys(m.pages).length !== 2 ||
+          !valid(m.pages[path]) || !valid(m.pages['/monster-rush/']) || !await matches(html, m.pages[path])) return false;
+      const pinned = 'bdc86080e98f5ab053a9a536f0cc0cf3c27f3d9c502111cbf03d88abdbb0737f';
+      if (m.release === '824a0b777347a638b5e6277d3209a58abcc69896749786c413a59b5f5ff135ce' && m.pages[path].sha256 !== pinned) return false;
+      for (const name of ["kick-bypass-ff.xpi", "kick-bypass.zip", "monster-rush-ff.xpi", "monster-rush.user.js", "monster-rush.zip"]) {
+        const file = m.files[name];
+        if (file.path !== '/downloads/' + name || !valid(file) || !digest(file.sample_sha256) || !version(file.version)) return false;
+      }
+      // Разметка остаётся в шаблоне. Браузер не исполняет код и не загружает ресурсы страницы.
+      const page = document.createElement('template');
+      page.innerHTML = decoder.decode(html);
+      const get = selector => page.content.querySelector(selector);
+      if (get('base,meta[http-equiv],script[src]') || get('h1')?.textContent !== 'Kick Bypass' || !get('#iphone')) return false;
+      for (const id of ['chrome', 'firefox', 'android']) {
+        const selector = '#' + id + ' a.download';
+        const known = document.querySelector(selector).dataset;
+        const file = m.files[id === 'chrome' ? 'kick-bypass.zip' : 'kick-bypass-ff.xpi'];
+        const link = get(selector);
+        if (!get('#' + id + ' ol li') || link.getAttribute('href') !== file.path ||
+            link.dataset.version !== file.version || link.dataset.sha256 !== file.sha256 ||
+            Number(link.dataset.size) !== file.size || version(file.version) < version(known.version)) return false;
+        // Старая QR-страница переживает новый выпуск. Подмена прежней версии запрещена.
+        if (version(file.version) === version(known.version) &&
+            (file.sha256 !== known.sha256 || file.size !== Number(known.size))) return false;
+      }
+      await deliveryHealth.ready;
+      return !signal.aborted && deliveryHealth.approvedPage(origin, m, m.pages[path].sha256, pinned);
+    } catch {
+      return false;
+    }
+  }
+
+  async function choose() {
+    status.textContent = 'Проверяю доступность полной инструкции…';
+    let manual = false;
+    const stop = () => {
+      manual = true;
+      controller.abort();
+      status.textContent = 'Установи расширение по инструкции ниже.';
+    };
+    for (const event of ['pointerdown', 'keydown', 'click']) document.addEventListener(event, stop, { once: true });
+    const timer = setTimeout(() => controller.abort(), 2500);
+    try {
+      const probes = hosts.map(ready);
+      for (const [i, probe] of probes.entries()) {
+        if (await probe && !manual) {
+          const hash = ['#chrome', '#firefox', '#android', '#iphone'].includes(location.hash) ? location.hash : '';
+          location.replace(hosts[i] + path + hash);
+          return;
+        }
+      }
+      if (!manual) {
+        status.textContent = 'Сайт не прошёл проверку. Инструкция есть здесь.';
+        document.querySelector('footer a').textContent = 'Открыть сайт вручную';
+      }
+    } finally {
+      clearTimeout(timer);
+      controller.abort();
+      for (const event of ['pointerdown', 'keydown', 'click']) document.removeEventListener(event, stop);
+    }
+  }
+  choose();
+})();
+
+</script>
 </body>
 </html>
