@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Открыть приложение</title>
+  <style>
+    body { margin: 0; padding: 24px; font: 16px/1.5 system-ui, sans-serif; color: #202124; background: #fff; }
+    h1 { margin: 0 0 16px; font-size: 22px; }
+    a { display: inline-block; padding: 12px 18px; color: #fff; background: #1855ae; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Приложение переехало</h1>
+    <a id="open" href="https://purepetv2.github.io{{ page.permalink }}">Открыть приложение</a>
+  </main>
+  <script>
+    // Keep the destination fixed at build time. Telegram launch data stays in the fragment.
+    const link = document.getElementById('open');
+    const next = new URL(link.href);
+    const params = new URLSearchParams(location.search);
+    for (const key of ['v', 'open']) {
+      if (params.has(key)) next.searchParams.set(key, params.get(key));
+    }
+    if (location.hash.startsWith('#tgWebApp') || location.hash.startsWith('#/')) {
+      next.hash = location.hash;
+    }
+    if (location.origin === 'https://envilope1337.github.io' &&
+        [next.pathname, next.pathname + 'index.html'].includes(location.pathname)) {
+      link.href = next.href;
+      location.replace(next.href);
+    }
+  </script>
+</body>
+</html>
