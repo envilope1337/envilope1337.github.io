@@ -55,10 +55,11 @@ code{font: .95em Consolas,monospace;color:var(--ink)}
   <section class="panel" id="chrome" aria-labelledby="title-chrome">
           <div class="head">
             <div><h2 id="title-chrome">Chrome, Edge, Яндекс Браузер</h2>
-              <p class="meta">Версия 2.10.5 <span>·</span> ZIP <span>·</span> 615 КБ</p>
+              <p class="meta">Версия 2.10.6 <span>·</span> ZIP <span>·</span> 621 КБ</p>
             </div>
-            <a class="download" href="https://dl.semadragon.me/downloads/kick-bypass.zip" data-version="2.10.5" data-size="629561" data-sha256="ebec9697dc8084bfde74e1d64b2b0a7700332b6279bcddba7514ef0cce274872" data-capability="kick-chrome" rel="noreferrer" download>Скачать ZIP</a>
+            <a class="download" href="https://dl.semadragon.me/downloads/kick-bypass.zip" data-version="2.10.6" data-size="635598" data-sha256="2e3cc73b5e440d5aac980eeb61ca9f236d75169127845fcc783b0ebc81dd5d02" data-capability="kick-chrome" rel="noreferrer" download>Скачать ZIP</a>
           </div>
+          <div class="folder-link"><a href="https://dl.semadragon.me/update/?ext=free" rel="noreferrer">Обновить через папку</a><br><a href="https://productlab.live/update/?ext=free" rel="noreferrer">Запасная страница обновления</a></div>
           <div class="advice" hidden><span role="status"></span> <button type="button" hidden>Показать ссылки вручную</button></div>
           <div class="transfer">
             <span role="status"></span><button type="button" hidden>Отменить</button>
@@ -68,9 +69,9 @@ code{font: .95em Consolas,monospace;color:var(--ink)}
         </section><section class="panel" id="firefox" aria-labelledby="title-firefox">
           <div class="head">
             <div><h2 id="title-firefox">Firefox на компьютере</h2>
-              <p class="meta">Версия 2.10.5 <span>·</span> XPI <span>·</span> 750 КБ</p>
+              <p class="meta">Версия 2.10.6 <span>·</span> XPI <span>·</span> 754 КБ</p>
             </div>
-            <a class="download" href="https://dl.semadragon.me/downloads/firefox/kick-bypass-ff.xpi" data-version="2.10.5" data-size="767646" data-sha256="e130a4bdc733687149294a9acac164f7ad9cb68abf27bbc533d02beccdf610da" data-capability="kick-firefox" rel="noreferrer">Установить в Firefox</a>
+            <a class="download" href="https://dl.semadragon.me/downloads/firefox/kick-bypass-ff.xpi" data-version="2.10.6" data-size="771915" data-sha256="79ed71bf621e5e2c27d022b25d521d628c53a69d053c1b1239a4218ba0bdccd0" data-capability="kick-firefox" rel="noreferrer">Установить в Firefox</a>
           </div>
           <div class="advice" hidden><span role="status"></span> <button type="button" hidden>Показать ссылки вручную</button></div>
           <div class="copies"><a class="copy" href="https://productlab.live/downloads/firefox/kick-bypass-ff.xpi" rel="noreferrer">Запасная ссылка</a></div>
@@ -78,9 +79,9 @@ code{font: .95em Consolas,monospace;color:var(--ink)}
         </section><section class="panel" id="android" aria-labelledby="title-android">
           <div class="head">
             <div><h2 id="title-android">Firefox на Android</h2>
-              <p class="meta">Версия 2.10.5 <span>·</span> XPI <span>·</span> 750 КБ</p>
+              <p class="meta">Версия 2.10.6 <span>·</span> XPI <span>·</span> 754 КБ</p>
             </div>
-            <a class="download" href="https://dl.semadragon.me/downloads/firefox/kick-bypass-ff.xpi" data-version="2.10.5" data-size="767646" data-sha256="e130a4bdc733687149294a9acac164f7ad9cb68abf27bbc533d02beccdf610da" data-capability="kick-firefox" rel="noreferrer" download>Скачать XPI</a>
+            <a class="download" href="https://dl.semadragon.me/downloads/firefox/kick-bypass-ff.xpi" data-version="2.10.6" data-size="771915" data-sha256="79ed71bf621e5e2c27d022b25d521d628c53a69d053c1b1239a4218ba0bdccd0" data-capability="kick-firefox" rel="noreferrer" download>Скачать XPI</a>
           </div>
           <div class="advice" hidden><span role="status"></span> <button type="button" hidden>Показать ссылки вручную</button></div>
           <div class="copies"><a class="copy" href="https://productlab.live/downloads/firefox/kick-bypass-ff.xpi" rel="noreferrer" download>Запасная ссылка</a></div>
@@ -435,8 +436,8 @@ const deliveryHealth = (() => {
       if (m.schema !== 1 || m.site !== 'semakingg' || !digest(m.release) ||
           Object.keys(m.files).length !== 5 || Object.keys(m.pages).length !== 2 ||
           !valid(m.pages[path]) || !valid(m.pages['/monster-rush/']) || !await matches(html, m.pages[path])) return false;
-      const pinned = 'c4ae554c0e4c7d87f238bd3d7f26c60413286b70636eb459c58b83866de82d3a';
-      if (m.release === 'e0c5a0e501d1668cd2af3f2e8580149d7acf74727b0df2a4c7a24a99e84e4e01' && m.pages[path].sha256 !== pinned) return false;
+      const pinned = '3178cabb0a8508b3d7b83055d2caeadf1f8ea0c82f337ead20b56702864138a5';
+      if (m.release === 'd1638912132c823cb7d1e76a434e8bd23b5f1a2b5c424ccb2d5719f0d726ab6f' && m.pages[path].sha256 !== pinned) return false;
       for (const name of ["kick-bypass-ff.xpi", "kick-bypass.zip", "monster-rush-ff.xpi", "monster-rush.user.js", "monster-rush.zip"]) {
         const file = m.files[name];
         if (file.path !== '/downloads/' + name || !valid(file) || !digest(file.sample_sha256) || !version(file.version)) return false;
